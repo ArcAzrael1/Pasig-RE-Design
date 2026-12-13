@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Student redesign concept of the Pasig City landing page. Not an official website.">
+<title>Student Concept: Pasig City Landing Page Redesign</title>
+<style>
+:root{--navy:#072b5c;--blue:#0b5cad;--sky:#eaf2fb;--sun:#ffc933;--ink:#152033;--muted:#48566b;--line:#d5deea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 6px var(--navy)}
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--sun);color:var(--ink);padding:.75rem 1rem;z-index:10}
+.skip:focus{top:.5rem}
+.notice{background:var(--sun);font-size:.875rem;font-weight:600;text-align:center;padding:.4rem 1rem}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding-block:.75rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--navy);font-weight:800;line-height:1.15;font-size:1.2rem}
+.brand small{display:block;font-size:.8rem;font-weight:500;color:var(--muted)}
+.mark{width:44px;height:44px;border:2px dashed var(--navy);border-radius:50%;display:grid;place-items:center;font-size:.65rem}
+.menu-btn{min-height:44px;padding:0 1rem;font:inherit;font-weight:700;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy)}
+nav{width:100%}
+.js nav{display:none}
+.js nav.open{display:block}
+nav ul{list-style:none}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--navy);font-weight:600;border-top:1px solid var(--line)}
+nav a:hover{text-decoration:underline}
+nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+
+.hero{background:linear-gradient(150deg,var(--navy),var(--blue));color:#fff;padding-block:2.5rem}
+.hero h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin-bottom:.5rem}
+.hero p{max-width:36rem}
+.search{margin-top:1.5rem;max-width:40rem}
+.search label{display:block;font-weight:700;margin-bottom:.35rem}
+.search input{width:100%;min-height:52px;padding:0 1rem;font:inherit;border:0;border-radius:10px;color:var(--ink)}
+
+section.block{padding-block:2.5rem}
+h2{font-size:1.5rem;color:var(--navy);line-height:1.25;margin-bottom:1rem}
+.grid{display:grid;gap:1rem;list-style:none}
+.card{display:block;height:100%;border:1px solid var(--line);border-radius:14px;padding:1.25rem;text-decoration:none;color:var(--ink);background:#fff}
+a.card:hover{border-color:var(--blue);box-shadow:0 6px 18px rgb(7 43 92 / .12)}
+.card h3{color:var(--blue);font-size:1.1rem;margin-bottom:.25rem}
+.card p{color:var(--muted)}
+.empty{margin-top:1rem;font-weight:600}
+.tint{background:var(--sky)}
+
+footer{background:var(--navy);color:#fff;padding-block:2rem}
+footer a{color:#fff;display:inline-block;padding-block:.5rem}
+
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .menu-btn{display:none}
+  nav,.js nav,.js nav.open{display:block;width:auto}
+  nav ul{display:flex;gap:1.5rem}
+  nav a{border:0}
+  .hero{padding-block:4rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{background:#fbfaf6}
+.bar{padding-block:1rem}
+header{background:#fff;border-bottom:4px solid var(--sun)}
+.hero{background:radial-gradient(circle at 85% 20%,#1d7fd1 0,transparent 45%),var(--navy);text-align:center;padding-block:3.5rem 0}
+.hero p{margin-inline:auto}
+.hero h1{font-weight:800;letter-spacing:-.02em}
+.search{margin:1.75rem auto 0;text-align:left}
+.search input{min-height:60px;border-radius:999px;padding-inline:1.5rem;box-shadow:0 10px 30px rgb(0 0 0 / .25)}
+.wave{display:block;width:100%;height:70px;margin-top:2.5rem;fill:#fbfaf6}
+#services h2{text-align:center}
+#list .card{border:0;border-top:6px solid var(--blue);box-shadow:0 4px 18px rgb(7 43 92 / .09);transition:transform .15s}
+#list li:nth-child(even) .card{border-top-color:var(--sun)}
+#list a.card:hover{transform:translateY(-4px)}
+.icon{display:block;width:36px;height:36px;margin-bottom:.75rem;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lang{display:flex;gap:.5rem;margin-bottom:1.25rem}
+.lang button{min-height:44px;padding:0 1.25rem;font:inherit;font-weight:700;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+.lead{font-size:clamp(1.2rem,3vw,1.6rem);line-height:1.5;max-width:46rem;color:var(--navy);margin-bottom:1.5rem}
+.text{max-width:42rem;margin-bottom:1.5rem}
+.pillars{display:grid;gap:.75rem;list-style:none;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.pillars li{background:#fff;border-left:6px solid var(--sun);border-radius:8px;padding:1rem;font-weight:700;color:var(--navy)}
+@media (prefers-reduced-motion:reduce){#list .card{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<p class="notice">Student redesign concept for a class project. Not the official Pasig City website. <a href="https://pasigcity.gov.ph" style="color:inherit">Visit the official site</a></p>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#main">
+      <span class="mark" aria-hidden="true">LOGO</span>
+      <span>Pasig City<small>Umaagos ang Pag-asa</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="#main" aria-current="page">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#transparency">Transparency</a></li>
+        <li><a href="#about">About Pasig</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <h1>What do you need today?</h1>
+      <p>Find city services, forms, news and public records in one place.</p>
+      <form class="search" role="search" onsubmit="return false">
+        <label for="q">Search services</label>
+        <input id="q" type="search" placeholder="Try &quot;business permit&quot; or &quot;forms&quot;" autocomplete="off">
+      </form>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35C240 75 480 0 720 25s480 55 720 5V70H0Z"/></svg>
+  </div>
+
+  <section class="block wrap" id="services" aria-labelledby="services-h">
+    <h2 id="services-h">Popular services</h2>
+    <ul class="grid" id="list">
+      <li data-k="business permit license renewal negosyo"><a class="card" href="https://pasigcity.gov.ph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/></svg><h3>Business permits</h3><p>Apply for or renew a permit.</p></a></li>
+      <li data-k="real property tax amilyar payment"><a class="card" href="https://pasigcity.gov.ph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 10v10h12V10M10 20v-6h4v6"/></svg><h3>Real property tax</h3><p>Check how to assess and pay.</p></a></li>
+      <li data-k="downloadable forms application"><a class="card" href="https://pasigcity.gov.ph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM12 10v7M9 14l3 3 3-3"/></svg><h3>Downloadable forms</h3><p>Get forms before visiting City Hall.</p></a></li>
+      <li data-k="careers jobs trabaho hiring"><a class="card" href="https://pasigcity.gov.ph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c1-8 15-8 16 0"/></svg><h3>Careers</h3><p>See openings in the city government.</p></a></li>
+      <li data-k="news releases announcements balita"><a class="card" href="https://pasigcity.gov.ph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 16h5"/></svg><h3>News releases</h3><p>Read official city announcements.</p></a></li>
+      <li data-k="freedom of information efoi request records"><a class="card" href="https://pasigcity.gov.ph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5"/></svg><h3>Request information (eFOI)</h3><p>Ask for public records under Freedom of Information.</p></a></li>
+    </ul>
+    <p class="empty" id="empty" role="status"></p>
+  </section>
+
+  <section class="block wrap" id="vision" aria-labelledby="vision-h">
+    <h2 id="vision-h">Vision and mission</h2>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-show="en" aria-pressed="true">English</button>
+      <button type="button" data-show="fil" aria-pressed="false" lang="fil">Filipino</button>
+    </div>
+    <div id="en">
+      <p class="lead">Pasig City envisions itself to be the exemplar of participatory good governance where communities enjoy a high quality of life in a competitive and inclusive economy, ecologically-balanced environment, innovative and resilient infrastructure guided by a responsive, transparent, and accountable government.</p>
+      <ul class="pillars">
+        <li>Participatory good governance</li><li>Competitive and inclusive economy</li><li>Ecologically-balanced environment</li><li>Innovative and resilient infrastructure</li><li>Responsive, transparent, accountable government</li>
+      </ul>
+    </div>
+    <div id="fil" lang="fil" hidden>
+      <h3>Misyon</h3>
+      <p class="text">Ang misyon ng Lungsod Pasig ay ang pagsuporta sa prinsipyo ng pamamahalang nakikilahok, isinusulong ng Lungsod ng Pasig ang balanseng pag-unlad, na magpapaangat ng kalidad ng buhay ng lahat ng Pasigueños sa pamamagitan ng pagbibigay ng malawak at mataas na pamantayang panlipunan, ekonomiya at pangkalahatang serbisyong publiko, habang nagtataguyod sa maayos na kapaligiran.</p>
+      <h3>Bisyon</h3>
+      <p class="text">Tinatanaw ng Lungsod Pasig na maging huwaran sa pakikilahok at may maayos na pamamahala na kung saan tinatamasa ng pamayanan ang mataas na kalidad ng buhay sa isang nakikipagsabayan at inklusibong ekonomiya, kapaligirang may balanseng ekolohikal, makabago at matatag na imprastraktura na ginagabayan ng isang nakatutugon, transparent at may pananagutan na pamahalaan.</p>
+    </div>
+  </section>
+
+  <div class="tint">
+    <section class="block wrap" id="programs" aria-labelledby="programs-h">
+      <h2 id="programs-h">City programs</h2>
+      <ul class="grid">
+        <li><a class="card" href="https://pasigcity.gov.ph"><h3>Gender and Development (GAD)</h3><p>View programs, projects and activities.</p></a></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="block wrap" id="transparency" aria-labelledby="transparency-h">
+    <h2 id="transparency-h">Transparency</h2>
+    <ul class="grid">
+      <li><a class="card" href="https://pasigcity.gov.ph"><h3>Full Disclosure Portal</h3><p>View published city budgets and reports.</p></a></li>
+      <li><a class="card" href="https://pasigcity.gov.ph"><h3>Data privacy registration</h3><p>The City Government of Pasig's National Privacy Commission certificate, under the Data Privacy Act of 2012.</p></a></li>
+    </ul>
+  </section>
+
+  <div class="tint">
+    <section class="block wrap" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About Pasig City</h2>
+      <p>Pasig is a highly urbanized city in Metro Manila. Read its vision, history and officials on the <a href="https://pasigcity.gov.ph">official website</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Student concept only.</strong> For real transactions, use the official website.</p>
+    <a href="https://pasigcity.gov.ph">pasigcity.gov.ph</a>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const btn = document.querySelector('.menu-btn'), nav = document.getElementById('menu');
+function setMenu(open){ nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); } });
+
+const q = document.getElementById('q'), items = [...document.querySelectorAll('#list li')], empty = document.getElementById('empty');
+q.addEventListener('input', () => {
+  const t = q.value.trim().toLowerCase();
+  let shown = 0;
+  items.forEach(li => {
+    const hit = (li.dataset.k + ' ' + li.textContent).toLowerCase().includes(t);
+    li.hidden = !hit;
+    if (hit) shown++;
+  });
+  empty.textContent = !t ? '' : shown ? shown + ' matching service(s) below.' : 'No match. Try a shorter word.';
+});
+q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('services').scrollIntoView(); } });
+
+const langs=[...document.querySelectorAll('.lang button')];
+langs.forEach(b=>b.addEventListener('click',()=>langs.forEach(o=>{const on=o===b;o.setAttribute('aria-pressed',on);document.getElementById(o.dataset.show).hidden=!on;})));
+</script>
+</body>
+</html>
